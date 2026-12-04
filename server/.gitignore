@@ -1,8 +1,4 @@
-# ==========================================
-# TinyJS Desktop App GitIgnore Template
-# ==========================================
 
-# TinyJS Production Build Outputs
 dist/
 build/
 *.dmg
@@ -11,24 +7,22 @@ build/
 *.tar.gz
 *.zip
 
-# TinyJS Temp & Internal Cache
 .tinyjs/
 .tinyjs-cache/
 .tmp/
 
-# Dependency Directories
+
 node_modules/
 jspm_packages/
 web_modules/
 
-# Front-end Build Artifacts (if using Vite/Svelte/React templates)
+
 .vite/
 .nuxt/
 .next/
 out/
 .docusaurus/
 
-# Environment Variables & Secrets
 .env
 .env.local
 .env.development.local
@@ -38,7 +32,7 @@ out/
 *.key
 *.p12
 
-# OS / System Specific Files
+
 .DS_Store
 .DS_Store?
 ._*
@@ -47,7 +41,6 @@ out/
 ehthumbs.db
 Thumbs.db
 
-# IDEs and Editors
 .idea/
 .vscode/
 *.suo
