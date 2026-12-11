@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
 import { authRouter } from './routes/authRoutes.js';
+import { requireAuth } from './middlewares/auth.js';
 
 
 dotenv.config();
@@ -17,6 +18,9 @@ app.get("/api/health", (req, res) => {
 })
 
 app.use('/api/auth', authRouter)
+app.get('/api/protected-test', requireAuth, (req, res) => {
+    res.json({ message: `hello user: ${req.userId}` });
+})
 
 const PORT = process.env.PORT || 5000;
 
