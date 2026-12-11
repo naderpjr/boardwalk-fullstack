@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { User } from "../models/User.js";
+import jwt from "jsonwebtoken";
 
 export const authRouter = Router();
 
@@ -34,4 +35,44 @@ authRouter.post('/signup', async (req, res) => {
             error: "something went wrong with the account creation."
         })
     }
+})
+
+authRouter.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(401).json({
+                error: "invalid email or password"
+            });
+        }
+
+        const isMatch = await user.comparePassword(password);
+        if (!isMatch) {
+            return res.status(401).json({
+                error: "invalid email or password"
+            });
+        }
+
+        const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET as string, {
+            expiresIn: '7d'
+        });
+
+        res.json({
+            token,
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email
+            }
+        })
+    }
+
+    catch (err) {
+        res.status(500).json({
+            error: "something went wrong with the account creation."
+        })
+    }
+
 })
