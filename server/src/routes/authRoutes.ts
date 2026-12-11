@@ -12,7 +12,26 @@ authRouter.post('/signup', async (req, res) => {
                 error: "Username, email and password are not valid"
             })
         }
+
+        const existing = await User.findOne({ email });
+
+        if (existing) {
+            return res.status(409).json({
+                error: "An account with that email already exist"
+            })
+        }
+
+        const user = await User.create({ username, email, password });
+
+        res.status(201).json({
+            id: user.id,
+            username: user.username,
+            email: user.email,
+            password: user.password
+        });
     } catch (error) {
-        console.error(error);
+        res.status(500).json({
+            error: "something went wrong with the account creation."
+        })
     }
 })
